@@ -28,11 +28,10 @@
   ];
 
   function topbar(active) {
-    const links = [['index.html', 'Home', 'home'], ['app.html', 'Mobile app', 'app'], ['admin.html', 'Admin web', 'admin'],
-      ['product.html', 'Public product page', 'product'], ['overview.html', 'Design overview', 'overview']];
+    const links = [['app.html', 'Mobile app', 'app'], ['admin.html', 'Admin web', 'admin']];
     const bar = document.createElement('header');
     bar.className = 'demo-bar';
-    bar.innerHTML = '<a class="brand" href="index.html"><span class="logo"></span>Nutrisign <em>demo</em></a><nav>' +
+    bar.innerHTML = '<a class="brand" href="app.html"><span class="logo"></span>Nutrisign <em>demo</em></a><nav>' +
       links.map(([href, label, key]) => '<a href="' + href + '"' + (key === active ? ' class="on" aria-current="page"' : '') + '>' + label + '</a>').join('') + '</nav>';
     document.body.prepend(bar);
     // Phone demo mode: a small floating button opens the page links and the screen list.

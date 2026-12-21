@@ -5,11 +5,9 @@ No build step: open `index.html` through any static server, or let GitHub Pages 
 
 | Page | What it shows |
 |---|---|
-| `index.html` | Hub with links to every screen |
+| `index.html` | Redirects to the consumer app |
 | `app.html` | Consumer app in a phone frame, 25 screens, deep links like `app.html#/cart` |
 | `admin.html` | Admin console, 18 pages, deep links like `admin.html#/orders` |
-| `product.html` | Public, indexable product page |
-| `overview.html` | Design overview |
 
 Screens live in `dc/*.dc.html`; `assets/dc-runtime.js` renders them with Preact (`assets/preact.min.js`, MIT).
 
