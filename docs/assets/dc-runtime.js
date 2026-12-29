@@ -45,7 +45,7 @@
     if (node.nodeType === 3) {
       const t = node.nodeValue;
       if (t.indexOf('{{') < 0) return t;
-      return attrVal(t, scope) == null ? '' : String(attrVal(t, scope));
+      return t.replace(ANY, (_, x) => { const v = lookup(x, scope); return v == null ? '' : String(v); });
     }
     if (node.nodeType !== 1) return null;
     const tag = node.localName;
@@ -107,7 +107,7 @@
   async function load(name, base) {
     base = base || 'dc/';
     if (files[name]) return files[name];
-    const res = await fetch(base + name + '.dc.html');
+    const res = await fetch(base + name + '.dc.html?v=3');
     const doc = new DOMParser().parseFromString(prep(await res.text()), 'text/html');
     const tpl = doc.querySelector('x-dc');
     const helmet = tpl.querySelector('helmet');
