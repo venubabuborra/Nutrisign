@@ -1,30 +1,52 @@
 /* Demo shell: screen list, deep links (#/screen) and the top bar shared by every page. */
 (function () {
   const APP = [
+    ['Demo paths', [
+      ['path-1', '1 · Possible need', { start: 'gaps', path: 'need' }],
+      ['path-2', '2 · No need found', { start: 'gaps', path: 'noneed' }],
+      ['path-3', '3 · Not enough information', { start: 'gaps', path: 'missing' }],
+      ['path-4', '4 · Allergy: product excluded', { start: 'matches', path: 'allergy' }],
+      ['path-4b', '4 · Allergy not known: paused', { start: 'matches', path: 'unknown' }],
+      ['path-5', '5 · Professional hold', { start: 'gaps', path: 'hold' }],
+      ['path-6', '6 · Compare two products', { start: 'compare', path: 'need', picks: [1, 3] }],
+      ['path-6b', '6 · No suitable product', { start: 'matches', path: 'nosuit' }],
+      ['path-7', '7 · Consent refused', { start: 'consent' }],
+      ['path-7b', '7 · Refuse to share with a brand', { start: 'product', sheet: 'lead' }],
+      ['path-8', '8 · Reviewed safety rule (admin)', { href: 'admin.html#/rules' }]]],
     ['Get started', [
-      ['welcome', 'Welcome'], ['otp', 'Sign in (OTP)'], ['consent', 'Consent'], ['profile', 'About you'],
-      ['assess', 'Health assessment'], ['lab', 'Lab results']]],
-    ['Recommendations', [
-      ['gaps', 'Today · nutrition gaps'], ['matches', 'Discover · matches'], ['product', 'Product detail'],
-      ['product-seller', 'Buy from seller', { start: 'product', sheet: 'seller' }],
+      ['welcome', 'Welcome'], ['elig', 'Age, country, language'], ['stopped', 'Not available yet'], ['otp', 'Sign in (OTP)'], ['consent', 'Consent'],
+      ['general', 'General guidance (declined)'], ['profile', 'About you'], ['assess', 'Assessment']]],
+    ['Results and products', [
+      ['gaps', 'Today · protein and fibre'], ['matches', 'Discover · products'], ['product', 'Product detail'],
       ['product-lead', 'Contact the brand', { start: 'product', sheet: 'lead' }],
-      ['compare', 'Compare products'], ['review', 'Professional review']]],
-    ['Shop & pay', [
+      ['compare', 'Compare products'], ['compare-mixed', 'Cannot be compared', { start: 'compare', picks: [1, 2] }]]],
+    ['Safety and help', [
+      ['review-hold', 'Review · answer missing', { start: 'review', path: 'unknown' }],
+      ['review', 'Review · see a professional', { path: 'hold' }],
+      ['review-stop', 'Review · stop', { start: 'review', path: 'stop' }],
+      ['report', 'Report a side effect'], ['urgent', 'Urgent help']]],
+    ['Account', [['progress', 'Progress'], ['me', 'You and privacy'], ['lab', 'Lab results (later phase)']]],
+    ['Future concept · shop', [
+      ['product-seller', 'Buy from seller', { start: 'product', sheet: 'seller' }],
       ['cart', 'Cart'], ['checkout', 'Checkout'], ['pay', 'Payment · UPI'],
       ['pay-card', 'Payment · card', { start: 'pay', method: 'credit' }],
       ['pay-nb', 'Payment · netbanking', { start: 'pay', method: 'nb' }],
       ['paying', 'Processing payment'], ['success', 'Order placed'], ['failed', 'Payment failed'],
-      ['track', 'Track order'], ['orders', 'My orders']]],
-    ['Account', [['progress', 'Progress'], ['me', 'You & privacy']]]
+      ['track', 'Track order'], ['orders', 'My orders']]]
   ];
   const ADMIN = [
-    ['Console', [['signin', 'Sign in (MFA)'], ['overview', 'Overview'], ['analytics', 'App analytics']]],
-    ['Catalogue', [['products', 'Products'], ['editor', 'Edit product'], ['fields', 'Product upload fields'],
-      ['editor-media', 'Upload documents', { start: 'editor', tab: 'media' }],
-      ['review', 'Review queue'], ['rules', 'Safety rules']]],
-    ['Commerce', [['orders', 'Orders'], ['commerce', 'Sales funnel'], ['customers', 'Customer activity'], ['leads', 'Leads']]],
-    ['Governance', [['brands', 'Brands'], ['users', 'Users & roles'], ['incidents', 'Incidents'], ['audit', 'Audit log']]],
-    ['Brand portal', [['brandHome', 'Brand dashboard'], ['brandLeads', 'Brand leads']]]
+    ['Console', [['signin', 'Sign in (MFA)'], ['overview', 'Overview']]],
+    ['Catalogue', [['products', 'Products'], ['editor', 'Edit product'],
+      ['editor-nutrition', 'Edit · serving and nutrition', { start: 'editor', tab: 'nutrition' }],
+      ['editor-allergens', 'Edit · allergens', { start: 'editor', tab: 'allergens' }],
+      ['editor-media', 'Edit · documents', { start: 'editor', tab: 'media' }],
+      ['editor-evidence', 'Edit · evidence and claims', { start: 'editor', tab: 'claims' }],
+      ['importer', 'Import dry run'], ['fields', 'Product fields'], ['review', 'Review queue'], ['brands', 'Brands']]],
+    ['Knowledge and rules', [['ingredients', 'Ingredients'], ['evidence', 'References and evidence'], ['needs', 'Need states and policies'],
+      ['rules', 'Safety rules'], ['trace', 'Decision trace']]],
+    ['Governance', [['leads', 'Leads'], ['incidents', 'Incidents'], ['audit', 'Audit log'], ['users', 'Users and roles']]],
+    ['Future concept', [['analytics', 'App analytics'], ['orders', 'Orders'], ['commerce', 'Sales funnel'], ['customers', 'Customer activity']]],
+    ['Brand portal · Phase 2', [['brandHome', 'Brand dashboard'], ['brandLeads', 'Brand leads']]]
   ];
 
   function topbar(active) {
@@ -55,7 +77,7 @@
       lbl.append(sel); sheet.querySelector('.in').append(lbl);
       // mirror options once the prototype fills the main picker
       setTimeout(() => { sel.innerHTML = picker.innerHTML; sel.value = picker.value; }, 0);
-      sel.onchange = () => { location.hash = '#/' + sel.value; close(); };
+      sel.onchange = () => { picker.value = sel.value; picker.onchange(); close(); };
       window.addEventListener('hashchange', () => { sel.value = picker.value; });
       new MutationObserver(() => { sel.value = picker.value; }).observe(picker, { attributes: true, childList: true, subtree: true });
     }
@@ -74,10 +96,10 @@
     let mountKey = null;
 
     listEl.innerHTML = groups.map(([g, items]) => '<div class="grp">' + g + '</div>' +
-      items.map(([k, l]) => '<a href="#/' + k + '" data-k="' + k + '">' + l + '</a>').join('')).join('');
+      items.map(([k, l, x]) => '<a href="' + (x && x.href || '#/' + k) + '" data-k="' + k + '">' + l + '</a>').join('')).join('');
     selectEl.innerHTML = groups.map(([g, items]) => '<optgroup label="' + g + '">' +
       items.map(([k, l]) => '<option value="' + k + '">' + l + '</option>').join('') + '</optgroup>').join('');
-    selectEl.onchange = () => { location.hash = '#/' + selectEl.value; };
+    selectEl.onchange = () => { const x = byKey[selectEl.value][2]; location.href = x && x.href || '#/' + selectEl.value; };
 
     function mark(k) {
       listEl.querySelectorAll('a').forEach((a) => a.classList.toggle('on', a.dataset.k === k));
@@ -96,7 +118,7 @@
     }
     function go() {
       const k = (location.hash.match(/^#\/(.+)$/) || [])[1];
-      const key = byKey[k] ? k : defaultKey;
+      const key = byKey[k] && !(byKey[k][2] || {}).href ? k : defaultKey;
       if (key === mountKey) return;
       mountKey = key;
       const it = byKey[key];
