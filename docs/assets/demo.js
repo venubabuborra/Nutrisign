@@ -41,10 +41,12 @@
       ['editor-allergens', 'Edit · allergens', { start: 'editor', tab: 'allergens' }],
       ['editor-media', 'Edit · documents', { start: 'editor', tab: 'media' }],
       ['editor-evidence', 'Edit · evidence and claims', { start: 'editor', tab: 'claims' }],
-      ['importer', 'Import dry run'], ['fields', 'Product fields'], ['review', 'Review queue'], ['brands', 'Brands']]],
+      ['importer', 'Import dry run'], ['fields', 'Product fields'], ['review', 'Gate reviews'],
+      ['gate', 'Gate review · one product'], ['gate-release', 'Gate review · release signatures', { start: 'gate', gp: 3, gs: 7 }], ['brands', 'Brands']]],
     ['Knowledge and rules', [['ingredients', 'Ingredients'], ['evidence', 'References and evidence'], ['needs', 'Need states and policies'],
       ['rules', 'Safety rules'], ['trace', 'Decision trace']]],
-    ['Governance', [['leads', 'Leads'], ['incidents', 'Incidents'], ['audit', 'Audit log'], ['users', 'Users and roles']]],
+    ['Governance', [['leads', 'Leads'], ['feedback', 'Customer feedback'], ['incidents', 'Incidents'], ['audit', 'Audit log'], ['gateSetup', 'Gate setup']]],
+    ['Users and access', [['users', 'Users'], ['user', 'One user'], ['roles', 'Roles and permissions'], ['userRoles', 'User roles'], ['access', 'Access history']]],
     ['Future concept', [['analytics', 'App analytics'], ['orders', 'Orders'], ['commerce', 'Sales funnel'], ['customers', 'Customer activity']]],
     ['Brand portal · Phase 2', [['brandHome', 'Brand dashboard'], ['brandLeads', 'Brand leads']]]
   ];

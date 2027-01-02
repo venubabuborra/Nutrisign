@@ -86,7 +86,8 @@
         continue;
       }
       if (v === false || v == null) continue;
-      props[a.name] = v === true ? '' : v;
+      // Preact sets these as properties, where '' would mean false.
+      props[a.name] = v === true && !/^(checked|disabled|selected)$/.test(a.name) ? '' : v;
     }
     // Placeholder links: keep the page from jumping.
     if (tag === 'a' && props.href === '#') {
@@ -107,7 +108,7 @@
   async function load(name, base) {
     base = base || 'dc/';
     if (files[name]) return files[name];
-    const res = await fetch(base + name + '.dc.html?v=3');
+    const res = await fetch(base + name + '.dc.html?v=4');
     const doc = new DOMParser().parseFromString(prep(await res.text()), 'text/html');
     const tpl = doc.querySelector('x-dc');
     const helmet = tpl.querySelector('helmet');
