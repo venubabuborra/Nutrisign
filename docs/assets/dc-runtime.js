@@ -107,7 +107,7 @@
   async function load(name, base) {
     base = base || 'dc/';
     if (files[name]) return files[name];
-    const res = await fetch(base + name + '.dc.html?v=3');
+    const res = await fetch(base + name + '.dc.html?v=4');
     const doc = new DOMParser().parseFromString(prep(await res.text()), 'text/html');
     const tpl = doc.querySelector('x-dc');
     const helmet = tpl.querySelector('helmet');
@@ -131,8 +131,13 @@
         return h(Fragment, null, buildList(roots, vals));
       }
     }
-    const Cls = script ? new Function('DCLogic', script.textContent + '\n;return Component;')(DCLogic) : DCLogic;
-    files[name] = { tpl, Cls };
+    // data-extends="Name": build on another file's logic (as `AppLogic`) with this file's own screens.
+    const code = script ? script.textContent : '';
+    const ext = script && script.getAttribute('data-extends');
+    const evalCls = (src, Logic, App) => new Function('DCLogic', 'AppLogic', src + '\n;return Component;')(Logic, App);
+    const App = ext ? evalCls((await load(ext, base)).code, DCLogic) : undefined;
+    const Cls = script ? evalCls(code, DCLogic, App) : DCLogic;
+    files[name] = { tpl, Cls, code };
     // Preload child components.
     for (const imp of tpl.querySelectorAll('dc-import')) await load(imp.getAttribute('name'), base);
     for (const t of tpl.querySelectorAll('template')) for (const imp of t.content.querySelectorAll('dc-import')) await load(imp.getAttribute('name'), base);
