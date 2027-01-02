@@ -6,8 +6,8 @@ No build step: open `index.html` through any static server, or let GitHub Pages 
 | Page | What it shows |
 |---|---|
 | `index.html` | Redirects to the consumer app |
-| `app.html` | Consumer app in a phone frame, 26 screens plus eight demo paths, deep links like `app.html#/path-1` |
 | `website.html` | Consumer website for desktop and phone: public pages, policies, sign-in, assessment, results, account and shop, deep links like `website.html#faq` |
+| `app.html` | Consumer app in a phone frame, 26 screens plus eight demo paths, deep links like `app.html#/path-1` |
 | `admin.html` | Admin console, 23 pages, deep links like `admin.html#/rules` |
 
 Everything shown is fictional and marked "DEMO — NOT FOR USE". The assessment logic is a placeholder, not a nutrition or medical rule.
