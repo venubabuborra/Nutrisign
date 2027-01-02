@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nutrisign · Website demo</title>
+<link rel="stylesheet" href="assets/demo.css">
+<link rel="stylesheet" href="assets/site.css?v=4">
+<script src="assets/preact.min.js"></script>
+<script src="assets/dc-runtime.js?v=4"></script>
+<script src="assets/demo.js?v=4"></script>
+<script src="assets/site.js?v=4"></script>
+</head>
+<body class="site-wrap">
+<select class="picker" id="picker" aria-label="Jump to page" style="display:none"></select>
+<div id="app"></div>
+<nav class="screens" id="list" aria-label="Website pages" hidden></nav>
+<button class="jump" id="jump" type="button" aria-expanded="false">All website pages</button>
+<script>
+Demo.topbar('website');
+const list = document.getElementById('list'), jump = document.getElementById('jump');
+jump.onclick = () => { list.hidden = !list.hidden; jump.setAttribute('aria-expanded', String(!list.hidden)); jump.textContent = list.hidden ? 'All website pages' : 'Close'; };
+Site.start({ mountEl: document.getElementById('app'), listEl: list, selectEl: document.getElementById('picker') });
+</script>
+</body>
+</html>

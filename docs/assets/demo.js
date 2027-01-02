@@ -50,7 +50,7 @@
   ];
 
   function topbar(active) {
-    const links = [['app.html', 'Mobile app', 'app'], ['admin.html', 'Admin web', 'admin']];
+    const links = [['app.html', 'Mobile app', 'app'], ['website.html', 'Website', 'website'], ['admin.html', 'Admin web', 'admin']];
     const bar = document.createElement('header');
     bar.className = 'demo-bar';
     bar.innerHTML = '<a class="brand" href="app.html"><span class="logo"></span>Nutrisign <em>demo</em></a><nav>' +
