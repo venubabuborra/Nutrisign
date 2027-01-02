@@ -7,7 +7,7 @@ No build step: open `index.html` through any static server, or let GitHub Pages 
 |---|---|
 | `index.html` | Redirects to the consumer app |
 | `app.html` | Consumer app in a phone frame, 26 screens plus eight demo paths, deep links like `app.html#/path-1` |
-| `admin.html` | Admin console, 23 pages, deep links like `admin.html#/rules` |
+| `admin.html` | Admin console, 30 pages, deep links like `admin.html#/rules` |
 
 Everything shown is fictional and marked "DEMO — NOT FOR USE". The assessment logic is a placeholder, not a nutrition or medical rule.
 Shop, payment, order and activity screens are marked as future concepts, and the brand portal as Phase 2.
